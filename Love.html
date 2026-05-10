@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love For You 💖</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        background: linear-gradient(135deg, #ff4d6d, #ff8fab, #ffc2d1);
+        padding: 30px;
+        position: relative;
+      }
+
+      /* LOVE ANIMATION */
+      .love {
+        position: absolute;
+        top: -50px;
+        color: white;
+        animation: fall linear infinite;
+        z-index: 1;
+        opacity: 0.8;
+      }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-100px) rotate(0deg);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(120vh) rotate(360deg);
+          opacity: 1;
+        }
+      }
+
+      /* CARD */
+      .card {
+        width: 420px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 30px;
+        padding: 30px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        animation: show 1s ease;
+      }
+
+      @keyframes show {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .main-img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        margin-bottom: 20px;
+        transition: 0.4s;
+      }
+
+      .main-img:hover {
+        transform: scale(1.05);
+      }
+
+      h1 {
+        color: white;
+        font-size: 35px;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: white;
+        font-size: 16px;
+        margin-bottom: 25px;
+      }
+
+      button {
+        padding: 14px 30px;
+        border: none;
+        border-radius: 40px;
+        background: white;
+        color: #ff4d6d;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      button:hover {
+        transform: scale(1.08);
+        background: #ffebf0;
+      }
+
+      /* ROMANTIC TEXT */
+      #kata {
+        margin-top: 25px;
+        color: white;
+        font-size: 18px;
+        line-height: 1.8;
+        display: none;
+        animation: fade 2s ease;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* GALLERY */
+      .gallery {
+        margin-top: 25px;
+        display: none;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        animation: fade 2s ease;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 18px;
+        transition: 0.4s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+      }
+
+      /* MUSIC TEXT */
+      .music-text {
+        margin-top: 20px;
+        color: white;
+        font-size: 14px;
+        opacity: 0.9;
+        display: none;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 500px) {
+        .card {
+          width: 100%;
+        }
+
+        .gallery img {
+          height: 120px;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOVE BERJATUHAN -->
+    <script>
+      for (let i = 0; i < 80; i++) {
+        let love = document.createElement("div");
+
+        love.className = "love";
+        love.innerHTML = "💖";
+
+        love.style.left = Math.random() * 100 + "vw";
+        love.style.fontSize = Math.random() * 20 + 15 + "px";
+        love.style.animationDuration = Math.random() * 5 + 3 + "s";
+
+        document.body.appendChild(love);
+      }
+    </script>
+
+    <!-- CARD -->
+    <div class="card">
+      <!-- FOTO UTAMA -->
+      <img src="image/fadhil.jpeg" alt="Love" class="main-img" />
+
+      <h1>My Love 💕</h1>
+
+      <p class="subtitle">Every moment with you is my favorite memory ✨</p>
+
+      <button onclick="bukaLove()">Open My Heart 💌</button>
+
+      <!-- KATA ROMANTIS -->
+      <div id="kata">
+        “Aku tidak tahu masa depan seperti apa yang akan datang, tapi selama ada kamu di sisiku, aku yakin semuanya akan terasa indah 💖 Terima kasih sudah hadir dan membuat hidupku penuh warna. Setiap momen bersamamu adalah halaman
+        terindah dalam hidupku 💖 Aku ingin terus membuat kenangan manis bersamamu selamanya. 🌹”
+      </div>
+
+      <!-- GALERI -->
+      <div class="gallery" id="gallery">
+        <img src="image/fotbar1.jpeg" alt="" />
+        <img src="image/fotbar2.jpeg" alt="" />
+        <img src="image/fotbar3.jpeg" alt="" />
+        <img src="image/fotbar4.jpeg" alt="" />
+      </div>
+
+      <div class="music-text" id="musicText">🎵 Westlife - My Love 🎵</div>
+
+      <!-- AUDIO -->
+      <audio id="music" loop>
+        <source src="sound/my love.mp4" type="audio/mp3" />
+      </audio>
+    </div>
+
+    <script>
+      function bukaLove() {
+        // tampilkan teks
+        document.getElementById("kata").style.display = "block";
+
+        // tampilkan galeri
+        document.getElementById("gallery").style.display = "grid";
+
+        // tampilkan teks musik
+        document.getElementById("musicText").style.display = "block";
+
+        // play musik
+        document.getElementById("music").play();
+      }
+    </script>
+  </body>
+</html>
